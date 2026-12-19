@@ -241,6 +241,10 @@ header nav a[aria-current],.lab-tabs a:not(.edit)[aria-current]{background:#e85a
 .cover .bands{margin-top:auto}
 .cover .identity{margin-top:auto}
 .cover footer{margin-top:0;border:0}
+@media(min-width:801px){
+ .cover .identity :is(h1,em){grid-area:1/2}
+ .cover .identity em{place-self:start end;font-size:min(3.6vw,66px)}
+}
 @media(max-width:800px) and (orientation:portrait){
  .cover .identity{display:flex;flex-direction:column;align-items:center;text-align:center;gap:clamp(1.25rem,4.7svh,3.25rem);padding-block:2svh}
  .cover .logo{width:min(42vw,21svh);margin-bottom:.5svh}
