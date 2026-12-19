@@ -1,0 +1,36 @@
+name: Publish archive
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install licensed webfonts for deployment
+        env:
+          REGULAR: ${{ secrets.DIALOGUE_REGULAR }}
+          ITALIC: ${{ secrets.DIALOGUE_ITALIC }}
+        run: |
+          mkdir public/fonts
+          printf %s "${REGULAR:?}" | base64 -d > public/fonts/regular.woff2
+          printf %s "${ITALIC:?}" | base64 -d > public/fonts/italic.woff2
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: public
+      - name: Deploy
+        id: deployment
+        uses: actions/deploy-pages@v4

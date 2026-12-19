@@ -1,0 +1,144 @@
+/* Journal forms and instruments stay inside the shared Lab layout. */
+@scope (main.workspace) {
+:scope{overflow-wrap:anywhere;line-height:1.5}
+.head{display:flex;align-items:center;gap:1rem}
+dt,output,.row span,button,.btn,summary{font:bold .9rem/1.45 var(--mono);text-transform:uppercase;letter-spacing:.045em}
+.chapter h1{margin-bottom:0}
+.summary{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:780px){.summary{grid-template-columns:repeat(2,minmax(0,1fr))}.summary div:first-child{grid-column:1/-1}}
+.chapter + .source-line{margin-top:-1rem}
+.chapter small a{color:inherit}
+p{margin:1rem 0}
+section{display:block}
+.head{justify-content:space-between;flex-wrap:wrap;margin-bottom:2rem}
+h1{font-size:clamp(2.4rem,6vw,6.8rem);padding:0;line-height:1.06;margin:0 0 1.75rem}
+.head h1{margin:0}
+h2{font-size:clamp(1.65rem,3.5vw,3.1rem);margin:2.7rem 0 1rem}
+p{max-width:68ch}
+.lead{font-size:1.6rem}
+section{border-block:3px double;padding:2rem 0;margin-top:2rem}
+section h2{margin-top:1rem}
+.rule,small{color:var(--accent)}
+.rule{margin-top:2rem;border-bottom:3px double var(--ink);padding:.6rem 0}
+.row{display:grid;grid-template-columns:8rem 1fr 8rem 7rem;border-bottom:1px solid var(--rule);padding:1.35rem 0;text-decoration:none}
+.row p{margin:0}
+.row strong{font-size:1.45rem}
+button,.btn{display:inline-block;border:2px solid var(--ink);background:var(--orange);color:#181817;padding:.9rem 1.1rem;cursor:pointer;text-decoration:none;margin:0 .3rem .5rem 0}
+button:hover,.btn:hover{color:var(--surface);background:var(--ink)}
+:focus-visible{outline:3px solid #08758c;outline-offset:3px}
+.grid,dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:1.2rem;margin:1.5rem 0}
+.grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.wide{grid-column:1/-1}
+label{font-weight:700}
+input,select,textarea{width:100%;display:block;margin-top:.35rem;padding:.75rem;font:1rem/1.4 var(--mono);border:1px solid var(--ink);border-radius:0;background:var(--surface);color:var(--ink)}
+textarea{resize:vertical}
+details{border-top:1px solid var(--ink);padding:.2rem 0}
+details[open]{padding-bottom:1.25rem}
+summary{padding:1rem 0;cursor:pointer}
+summary:hover{color:var(--accent)}
+dl{gap:0;border-left:1px solid var(--rule);border-top:1px solid var(--rule)}
+dl div{padding:.8rem;border-right:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+dt{color:var(--accent)}
+dd{margin:0;font:1.1rem/1.5 var(--mono);white-space:pre-wrap}
+table{width:100%;text-align:left;font:1rem var(--mono);border-collapse:collapse}
+td,th{padding:.6rem .25rem;border-bottom:1px solid var(--rule)}
+.plot{background:#181817;overflow:auto}
+.plot svg{width:100%;min-width:560px;display:block;fill:#f4f1e8;font:16px var(--mono)}
+.axes path{stroke:#655246}
+.event{stroke:#f4f1e8;stroke-dasharray:3 4}
+.run{stroke:var(--orange);fill:var(--orange)}
+.ref{stroke:#f4f1e8;fill:#f4f1e8}
+.ref polyline{stroke-dasharray:6}
+polyline{stroke-width:3;fill:none}
+circle:hover,circle:focus{stroke:white;stroke-width:4}
+output{display:block;margin:.6rem 0}
+@media(max-width:850px){
+ .row{grid-template-columns:1fr 2fr;gap:.4rem}
+}
+@media(max-width:640px){
+ .dept{border:0;max-width:none;padding:0;margin-top:.8rem;font-size:.8rem}.dept em{display:none}
+ .grid{grid-template-columns:1fr}
+ .row{grid-template-columns:1fr 1fr}.row div{grid-column:1/-1;grid-row:1}
+ .row span:last-child{grid-column:1/-1}
+ table{font-size:.875rem;table-layout:fixed}
+}
+#reading{display:flex;gap:1rem;align-items:end;flex-wrap:wrap;min-width:0;margin:0;border:1px solid var(--rule);padding:1rem}
+#reading label{flex:1 1 9rem}
+#reading output{width:100%;margin:0}
+#reading button{margin:0}
+.trend{display:grid;grid-template-columns:8rem 1fr 5rem;align-items:center;gap:.6rem;font:1rem var(--mono);margin:.8rem 0}
+.trend svg{height:1rem;width:100%;background:#decbaa;fill:#a53508}
+@media(max-width:540px){.trend{grid-template-columns:6rem 1fr 4rem;font-size:.875rem}}
+
+table{table-layout:auto}
+.scroll,.trace{overflow:auto;margin:1rem 0}
+.scroll table{min-width:800px}
+.scroll td,.scroll th{padding:.85rem .65rem;overflow-wrap:normal}
+.scroll th{border-bottom:3px solid}
+.scroll a{font-weight:700}
+input[type=checkbox]{display:inline-block;vertical-align:middle;accent-color:#b53b10;width:1.25rem;height:1.25rem;margin:0 .4rem 0 0}
+.actions,.choice{display:flex;flex-wrap:wrap;align-items:center;gap:1rem;padding:.7rem 0}
+.actions{align-items:end}
+.actions button{margin:0}
+.choice{border-bottom:1px solid var(--rule)}
+fieldset{min-width:0;margin:1.4rem 0;border:1px solid var(--rule)}
+.weigh{display:grid;grid-template-columns:2fr 1fr 1fr 1fr 1fr;gap:.9rem;align-items:center;padding:.8rem 0;border-top:1px solid}
+.weigh input,.weigh select{min-width:0}
+.instruments{background:#181817;color:white;padding:clamp(.6rem,2vw,1.5rem);font: .94rem/1.5 var(--mono)}
+.instruments label{display:inline-block;padding:.6rem .8rem .6rem 0;font-weight:400}
+.instruments fieldset{margin:.25rem 0}
+.instruments legend,.instruments h3{color:#ff905c;text-transform:uppercase;letter-spacing:.06em}
+.instruments output{white-space:normal;text-transform:none;letter-spacing:0;font-weight:400}
+.inspector label{width:100%}
+input[type=range]{accent-color:#ff804b;padding:0}
+.trace svg{display:block;min-width:660px;width:100%;fill:white;font:14px var(--mono);cursor:crosshair}
+.note{font-size:1rem}
+.observation{font:italic 1.85rem/1.3 var(--display);white-space:pre-wrap}
+@media(max-width:780px){
+.weigh{grid-template-columns:repeat(3,minmax(0,1fr))}
+.weigh a{grid-column:1/-1}
+.weigh span{grid-column:1/-1}
+}
+.instruments details{border-top:1px solid #646456;padding:0}
+.instruments summary{padding:.7rem 0;color:#ff905c}
+.instruments summary:hover{color:white}
+.instruments output div{padding:.4rem 0}
+.instruments .trace{margin:.5rem 0}
+.instruments h3{margin-bottom:.4rem}
+.instruments .inspect-line{color:#f4f1e8;display:block;padding:.25rem 0;font: .9rem/1.4 var(--mono)}
+@media(max-width:780px){.instruments fieldset{padding:.5rem}.instruments label{padding:.4rem .65rem .4rem 0}}
+.expand{display:none}
+.trace svg{min-width:0}
+@media(max-width:780px){
+ .expand{display:block;text-align:right;margin-bottom:1rem;font: bold .9rem var(--mono);text-transform:uppercase}
+ :scope:has(.expand input:not(:checked)) .scroll table{min-width:0;table-layout:auto;font-size:.9rem}
+ :scope:has(.expand input:not(:checked)) .scroll :is(td,th){padding:.7rem .35rem;overflow-wrap:anywhere}
+ :scope:has(.expand input:not(:checked)) .register :is(td,th):is(:nth-child(3),:nth-child(5),:nth-child(6),:nth-child(7)),
+ :scope:has(.expand input:not(:checked)) .comparisons :is(td,th):is(:nth-child(3),:nth-child(4),:nth-child(5),:nth-child(7),:nth-child(8)){display:none}
+ :scope:has(.expand input:not(:checked)) .summary{grid-template-columns:1fr 1fr;margin:.75rem 0}
+ :scope:has(.expand input:not(:checked)) .summary div{padding:.5rem}
+ :scope:has(.expand input:not(:checked)) .summary div:first-child{grid-column:1/-1}
+ :scope:has(.expand input:not(:checked)) .summary div:is(:nth-child(4),:nth-child(5),:nth-child(6),:nth-child(7)){display:none}
+ :scope:has(.expand input:not(:checked)) .instruments fieldset>label:nth-of-type(n+3){display:none}
+ :scope:has(.expand input:not(:checked)) .instruments fieldset>details{display:none}
+ :scope:has(.expand input:not(:checked)) .instruments fieldset:after{content:'Full view for all channels';display:block;font-size:.84rem;color:#ecd1b5}
+ :scope:has(.expand input:not(:checked)) .note{font-size:.875rem}
+ :scope:has(.expand) h2{margin-top:1.25rem}
+ .scroll small{font-size:.75rem}
+ .actions{gap:.5rem}
+ .actions button{font-size:.82rem;padding:.8rem}
+ .head{gap:.6rem}
+ .head h1{width:100%}
+ .head .btn{font-size:.8rem;padding:.72rem}
+}
+
+.stock-tabs{border-top:0;border-bottom:2px solid var(--ink);margin-bottom:1.6rem}
+.stock-tabs a{padding:.75rem 1.25rem}
+.stock-tabs a[aria-current],.stock-tabs a:hover{color:var(--surface);background:var(--ink);box-shadow:inset 0 -4px var(--orange)}
+.instruments input[type=range]{background:transparent}
+.instruments .trace svg{min-width:0}
+.instruments .inspect-line{overflow-wrap:anywhere}
+.instruments .inspector{min-width:0}
+.instruments{border:1px solid var(--rule)}
+.stock-tabs a{padding:.75rem}
+}
