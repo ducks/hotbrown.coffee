@@ -1,5 +1,5 @@
 schema_version = 1
-revision = 5
+revision = 6
 unresolved = ["Confirm public font embedding terms"]
 [project]
 id = "hot-brown"
@@ -15,12 +15,12 @@ philosophy = "Every batch is an experiment"
 emotion = "Dry curiosity"
 graphic = "Ruled tables and rubber stamps"
 illustration = "Rotated circular HB monogram"
-photography = "Not required"
+photography = "Documentary specimen photographs with verified provenance when available"
 exclusions = ["Gradients", "Dashboard tiles"]
 [colors]
-surface = "#241711"
-ink = "#FFECCA"
-accent = "#FF662C"
+surface = "#181817"
+ink = "#FFFFFF"
+accent = "#E85A24"
 [[fonts]]
 id = "dialogue"
 role = "display"
@@ -54,11 +54,16 @@ id = "journal"
 name = "Journal and archive"
 requirements = ["Responsive masthead","Monospaced measurements"]
 assets = ["monogram"]
+[[applications]]
+id = "apparatus"
+name = "Apparatus register"
+requirements = ["Equal identification plates","Documented provenance","Measurement coverage","Persistent navigation"]
+assets = ["monogram"]
 [approval]
 status = "draft"
-revision = 5
+revision = 6
 by = ""
-note = "Smooth HB monogram in near-black (#181817) and white. Layout direction pending review."
+note = "Smooth HB monogram in near-black (#181817) and white. Apparatus register extends the existing corporate layout."
 [naming]
 status = "not-checked"
 note = "Name provided by operator"

@@ -14,7 +14,10 @@ const CSS: &str = include_str!("../static/site/site.css");
 const THEME: &str = include_str!("../static/site/theme.js");
 
 pub fn routes(mut r: Router<App>) -> Router<App> {
-    for slug in ["about", "equipment", "journal", "experiments", "profiles"] {
+    for slug in ["about", "equipment", "journal", "experiments", "profiles"]
+        .into_iter()
+        .chain(crate::apparatus::paths())
+    {
         r = r
             .route(
                 &format!("/{slug}/"),
@@ -116,7 +119,8 @@ pub fn page(db: &Connection, slug: &str, access: Option<bool>, offline: bool) ->
     let template = match slug {
         "home" => include_str!("../static/site/home.html"),
         "about" => include_str!("../static/site/about.html"),
-        "equipment" => include_str!("../static/site/equipment.html"),
+        "equipment" => return crate::apparatus::page(db, slug, offline),
+        path if path.starts_with("equipment/") => return crate::apparatus::page(db, path, offline),
         "journal" | "experiments" | "profiles" => LAB,
         _ => return Err("Unknown page".into()),
     };
@@ -292,7 +296,10 @@ fn build(db: &Connection, root: &Path) -> Result<()> {
         "journal",
         "experiments",
         "profiles",
-    ] {
+    ]
+    .into_iter()
+    .chain(crate::apparatus::paths())
+    {
         let path = if slug == "home" {
             "index.html".into()
         } else {

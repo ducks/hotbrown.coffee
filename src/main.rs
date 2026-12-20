@@ -1,3 +1,4 @@
+mod apparatus;
 mod auth;
 mod historical;
 #[cfg(feature = "roest")]

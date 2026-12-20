@@ -313,3 +313,71 @@ header nav a[aria-current],.lab-tabs a:not(.edit)[aria-current]{background:var(-
 .archive-status{display:block;margin-top:.75rem}
 .journal td .archive-status{white-space:normal;max-width:36ch}
 #historical{scroll-margin-top:6rem}
+
+/* Apparatus register. One plate format for every instrument. */
+.apparatus-tabs{flex-wrap:nowrap}
+.register{--plate-type:clamp(2.45rem,5vw,5.8rem);--plate-rule:1px solid var(--rule)}
+.register h1,.register h2{padding:0;line-height:1.18;letter-spacing:0}
+.register h2{font-size:clamp(2rem,3.2vw,4rem)}
+.register .apparatus-lead{font:italic clamp(1.55rem,2.6vw,3.2rem)/1.25 Dialogue,sans-serif;max-width:40ch}
+.register small,.register .designation,.register aside a{color:var(--accent)}
+.apparatus-index{margin:2.6rem 0;border-block:5px solid}
+.apparatus-index a{display:grid;grid-template-columns:1.1fr 2fr 2fr .75fr auto;align-items:center;gap:2vw;text-decoration:none;padding:clamp(1.5rem,3vw,3rem) 0}
+.apparatus-index a+a,.ledger a+a{border-top:var(--plate-rule)}
+.apparatus-index h2{font-size:var(--plate-type)}
+.apparatus-index small{display:block;margin-top:.55rem;font-size:.78rem}
+.apparatus-index .designation,.plate-count,.apparatus-head .designation{font:400 clamp(1.9rem,3.4vw,4rem)/1 Dialogue,sans-serif;white-space:nowrap}
+.apparatus-index .plate-count{text-align:right;font-variant-numeric:tabular-nums}
+.apparatus-index a>span:last-child{font-size:2rem}
+.apparatus-index a:is(:hover,:focus-visible) h2,.ledger a:is(:hover,:focus-visible) strong{color:var(--accent)}
+.apparatus-head{display:flex;justify-content:space-between;gap:2rem;align-items:center;border-bottom:5px solid;padding-bottom:clamp(1.4rem,3.4vw,3rem)}
+.apparatus-head h1{margin:.2em 0 .1em;font-size:clamp(3.5rem,7.6vw,9rem)}
+.apparatus-head .designation{background:var(--ink);color:var(--active-tab-text);padding:.62em .54em .29em;font-size:var(--plate-type);letter-spacing:.03em}
+.apparatus-head p{font-size:clamp(1rem,1.4vw,1.5rem)}
+.apparatus-body,.apparatus-stats{display:grid;grid-template-columns:1.2fr 1fr;gap:7vw;padding-block:clamp(2rem,4vw,4.7rem)}
+.apparatus-body article p{font-size:clamp(1.06rem,1.4vw,1.4rem);line-height:1.6;margin-bottom:1em}
+.apparatus-body article em{display:block;font-size:clamp(1.7rem,2.8vw,3rem);line-height:1.25;color:var(--accent)}
+.apparatus-body figure{margin-bottom:1.6rem}
+.apparatus-body figcaption{margin-top:.75rem}
+.register dl{margin:.9rem 0 1.25rem;border-bottom:var(--plate-rule)}
+.register dl div{display:grid;grid-template-columns:1fr 1.15fr;gap:1rem;padding-block:.68rem;border-top:var(--plate-rule)}
+.register dt,.register table thead th,.ledger time{font:bold .83rem/1.45 var(--mono);text-transform:uppercase;letter-spacing:.025em}
+.register dd{margin:0;line-height:1.35}
+.register aside a{display:block;padding:.4rem 0}
+.apparatus-stats{border-top:4px solid;grid-template-columns:1fr 1.5fr}
+.apparatus-stats p{margin-top:.85rem;line-height:1.55}
+.register table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+.register th,.register td{border-bottom:var(--plate-rule);padding:.65rem 0 .65rem .75rem;text-align:right}
+.register th:first-child{padding-left:0;text-align:left}
+.register tbody th{font-weight:400}
+.register td{white-space:nowrap;font:1rem var(--mono)}
+.register thead th,.ledger small{color:var(--accent)}
+.ledger{border-block:4px solid}
+.ledger h2{padding:1.75rem 0 1rem;border-bottom:var(--plate-rule)}
+.ledger a{display:grid;grid-template-columns:5rem 7rem 1.8fr 1fr;gap:1.5rem;align-items:center;padding:1rem 0;text-decoration:none}
+.ledger strong{font:400 clamp(1.4rem,2vw,2.3rem)/1.22 Dialogue,sans-serif;padding-top:.25em}
+.ledger a span:last-child{font-size:.95rem}
+@media(max-width:860px){
+ .apparatus-body,.apparatus-stats{grid-template-columns:1fr;gap:1.6rem}
+ .register p{max-width:none}
+ .ledger a{grid-template-columns:auto 1fr;gap:.4rem 1rem}
+ .ledger strong,.ledger a span:last-child{grid-column:1/-1}
+ .apparatus-index a{grid-template-columns:1fr auto;gap:.35rem 1rem}
+ .apparatus-index .plate-count{grid-column:2;grid-row:1/4}
+ .apparatus-index a>span:last-child{display:none}
+ .apparatus-index .designation{font:bold .92rem var(--mono);margin-bottom:.6rem}
+}
+@media(max-width:600px){
+ .apparatus-tabs a:not(.edit){font-size:clamp(.95rem,4.65vw,1.3rem);padding-inline:1.9vw;white-space:nowrap}
+ .apparatus-head{display:grid;grid-template-columns:1fr;gap:1rem}
+ .apparatus-head .designation{grid-row:1;justify-self:start;font-size:2rem}
+ .apparatus-head h1{font-size:clamp(3.2rem,13vw,4rem)}
+ .register td{font-size:.85rem}
+ .register th{font-size:.92rem}
+ .register dt,.register table thead th{font-size:.74rem}
+ .register dd{font-size:.96rem}
+ .register th,.register td{padding-left:.4rem}
+}
+.register .apparatus-lead{max-width:none;text-wrap:balance}
+.register .apparatus-body figure img{width:100%;height:auto}
+.register .apparatus-body figure figcaption{line-height:1.5}
