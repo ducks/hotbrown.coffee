@@ -56,7 +56,7 @@ footer span{margin-left:auto;text-align:right}
 header nav{grid-column:2;grid-row:1;align-self:stretch;align-items:stretch;margin-bottom:calc(-1 * var(--nav-base))}
 header nav{font:400 clamp(1.35rem,1.95vw,2rem)/1.1 Dialogue,sans-serif;text-transform:none;letter-spacing:0;column-gap:0}
 header nav a{display:flex;align-items:center;min-height:calc(44px + var(--nav-base));padding:.42em .8em var(--nav-base);text-decoration:none}
-header nav a:is(:hover,:focus-visible){color:var(--accent);text-decoration:none}
+header nav a:is(:hover,:focus-visible),.lab-tabs a:not(.edit):is(:hover,:focus-visible){color:var(--accent);text-decoration:none}
 @media(max-width:800px){
  header{grid-template-columns:1fr auto}
  header nav{grid-column:1/-1;grid-row:2;gap:.5rem}
@@ -65,8 +65,8 @@ header nav a:is(:hover,:focus-visible){color:var(--accent);text-decoration:none}
 
 footer{text-transform:none}
 
-:root{color-scheme:dark;--surface:#181817;--ink:#fff;--accent:#ff804b}
-:root[data-theme="light"]{color-scheme:light;--surface:#f4f1e8;--ink:#181817;--accent:#a4360b}
+:root{color-scheme:dark;--surface:#181817;--ink:#fff;--accent:#ff804b;--active-tab-text:#c8460a}
+:root[data-theme="light"]{color-scheme:light;--surface:#f4f1e8;--ink:#181817;--accent:#a4360b;--active-tab-text:#ff804b}
 body{color:var(--ink);background:var(--surface)}
 .logo img{width:100%}
 .day,[data-theme="light"] .night{display:none}
@@ -158,8 +158,7 @@ body[data-layout]:not([data-layout=original]) .chapter h1{text-wrap:balance}
 .lab-tabs{display:flex;justify-content:flex-start;gap:0;align-items:stretch}
 .lab-tabs a,.lab-tabs .edit button{display:flex;align-items:center;justify-content:center;min-height:44px;text-decoration:none}
 .lab-tabs a:not(.edit){padding:.85em 1em .48em;font:400 clamp(1.15rem,1.55vw,1.6rem)/1.1 Dialogue,sans-serif;letter-spacing:0;text-transform:none}
-.lab-tabs a:not(.edit):is(:hover,:focus-visible){background:var(--ink);color:var(--surface)}
-header nav a[aria-current],.lab-tabs a:not(.edit)[aria-current]{background:#e85a24;color:#181817}
+header nav a[aria-current],.lab-tabs a:not(.edit)[aria-current]{background:var(--ink);color:var(--active-tab-text)}
 .lab-tabs .edit{margin-left:auto;color:var(--accent);align-self:center;font-size:.95rem}
 .lab-tabs .edit:is(:hover,:focus-within){color:var(--ink)}
 @media(max-width:660px){
