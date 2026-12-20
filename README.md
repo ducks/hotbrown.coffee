@@ -16,6 +16,8 @@ Open /journal/ to compare records and /journal/edit/imports to preview ROEST bat
 
 Use /journal/#historical for the recovered notebook. See docs/roasts.md for the historical transport, preview, import and publication steps.
 
+The apparatus register at /equipment/ links instruments to released records. See docs/apparatus.md for equipment registration, statistics and review.
+
 ## Start
 
 Use Rust 1.94, a C toolchain for bundled SQLite, Make and Python 3. The optional Linux shell is available through `nix develop`. Run from this directory.

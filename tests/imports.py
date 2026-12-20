@@ -176,6 +176,13 @@ class Imports(unittest.TestCase):
             subprocess.run([binary,"static"],check=True,cwd=self.dir,env=dict(os.environ,DB_PATH=str(self.db),PUBLIC_FONTS="0"))
         export()
         site=self.dir/'target/site'
+        register=(site/'equipment/roest/index.html').read_text()
+        self.assertIn("href='/roasts/r1/'",register)
+        self.assertNotIn('/roasts/r2',register)
+        self.assertNotIn('SECRET',register)
+        self.assertNotIn('Mean weight loss',register)
+        self.req('/lab/annotate',dict(key='r1',origin='SECRET origin',green='999',unit='g'))
+        self.assertNotIn('SECRET',self.req('/equipment/roest/',public=True))
         self.assertIn('Released batch',(site/'journal/index.html').read_text())
         self.assertNotIn('/journal/edit',(site/'journal/index.html').read_text())
         self.assertIn('Shared setup',(site/'profiles/index.html').read_text())
@@ -185,6 +192,7 @@ class Imports(unittest.TestCase):
         self.req('/lab/withdraw',dict(key='r1'))
         export()
         self.assertFalse((site/'roasts/r1').exists())
+        self.assertNotIn('/roasts/r1',(site/'equipment/roest/index.html').read_text())
 
     def test_snapshot_and_revocation(self):
         self.pick(1,2)

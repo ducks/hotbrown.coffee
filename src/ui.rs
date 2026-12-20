@@ -282,10 +282,7 @@ pub fn register(b: &Book, path: &str, public: bool) -> String {
     }
     s
 }
-fn failed(b: &Book, r: &Entry) -> bool {
-    !r.get("failure").is_empty()
-        || children(b, r.id, "review").any(|x| !x.get("failure").is_empty())
-}
+
 fn report(b: &Book, r: &Entry, other: Option<&Entry>, public: bool) -> String {
     let l = &b[r.parent() - 1];
     let mut s = format!(
@@ -433,7 +430,7 @@ fn dossier(b: &Book, r: &Entry, other: Option<&Entry>) -> String {
         fields(
             "finding+ Public finding (optional)|excerpt+ Selected tasting excerpt|recipe+ Public roast profile",
             published,
-        ),
+        ) + &crate::apparatus::selector(published, failed(b, r)),
         "Publish to archive",
     );
     s += &detail("Preview and publish", preview);

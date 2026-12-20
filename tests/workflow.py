@@ -98,6 +98,36 @@ class Journal(unittest.TestCase):
         self.save('profile', parent=2, name='Earlier setup')
         self.assertIn('Behmor', self.req('/new/3'))
 
+    def test_apparatus_routes_and_manual_consent(self):
+        paths=['/equipment/','/equipment/whirly-bird/','/equipment/behmor/','/equipment/roest/']
+        for path in paths:
+            page=self.req(path,public=True)
+            self.assertEqual(page,self.req(path.rstrip('/'),public=True))
+            for link in paths:
+                self.assertIn("href='"+link+"'",page)
+            self.assertIn("href='"+path+"' aria-current='page'",page)
+            self.assertIn('https://hotbrown.coffee'+path,page)
+            if path!=paths[0]:
+                self.assertIn('No published records yet.',page)
+                self.assertNotIn("class='apparatus-stats'",page)
+        self.req('/equipment/unknown/',status=404,public=True)
+        self.lot()
+        self.roast(equipment='Behmor')
+        self.save('publish',parent=2)
+        self.assertNotIn("href='/e/2'",self.req(paths[2],public=True))
+        self.save('publish',parent=2,apparatus='BH-01',measured='yes')
+        report=self.req(paths[2],public=True)
+        self.assertIn("href='/e/2'",report)
+        self.assertIn('200.0 g',report)
+        self.assertNotIn('SECRET',report)
+        self.assertNotIn("href='/e/2'",self.req(paths[3],public=True))
+        self.save('review',parent=2,actual='Anomaly',failure='SECRET')
+        self.save('publish',400,parent=2,apparatus='BH-01',measured='yes')
+        self.save('publish',parent=2,apparatus='BH-01')
+        self.assertNotIn('200.0 g',self.req(paths[2],public=True))
+        self.save('withdraw',parent=2)
+        self.assertIn('No published records yet.',self.req(paths[2],public=True))
+
     def test_whole_experiment(self):
         self.lot()
         page = self.roast(trace='60,100\n90,,SECRET\n120,125')

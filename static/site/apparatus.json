@@ -1,0 +1,43 @@
+[
+  {
+    "id":"WB-01", "path":"equipment/whirly-bird", "name":"Whirly Bird",
+    "aliases":["West Bend Air Crazy","Air Crazy"],
+    "class":"Fluid-bed thermal processor", "status":"Historical",
+    "label":"West Bend Air Crazy",
+    "specs":[["Manufacturer","West Bend"],["Product","Air Crazy"],["Exact model number","Unconfirmed"],["Exterior","Black"],["Original purpose","Popcorn preparation"],["Typical experimental charge","90 g"],["Acquisition cost","Approximately $20"],["Instrumentation","None"],["Data acquisition","Manual observation"]],
+    "history":[
+      "Purchased for approximately $20, the Whirly Bird was the department’s first thermal processing apparatus. Originally designed for the rapid expansion of maize, the device was reassigned to coffee roasting with surprisingly acceptable results.",
+      "Hot air circulated through a small chamber of green coffee, supplying both heat and agitation. There was no temperature readout. Sound, sight, smell and an external timer were the entire instrument panel.",
+      "A typical charge was 90 grams. First crack generally came about three to four minutes in. The Whirly Bird remained in intermittent service even after the acquisition of the considerably more sophisticated Behmor.",
+      "The full extent of its operational history remains undocumented. The equipment was inexpensive. The methodology was primitive. The coffee was, against reasonable expectations, pretty damn good."
+    ],
+    "accent":"An unlikely beginning to a decade of applied bean thermodynamics.",
+    "references":[["West Bend · product manuals","https://westbend.com/pages/user-manuals"]]
+  },
+  {
+    "id":"BH-01", "path":"equipment/behmor", "name":"Behmor",
+    "aliases":["Behmor home roaster","Behmor drum roaster"],
+    "class":"Electric drum roaster", "status":"Historical",
+    "label":"Behmor home roaster",
+    "specs":[["Manufacturer","Behmor"],["Exact model","Unconfirmed"],["Heat source","Electric"],["Agitation","Rotating drum"],["Data acquisition","Handwritten notebook"]],
+    "history":[
+      "The Behmor was my first dedicated coffee roaster. Moving from the popcorn popper to a rotating drum let me work with larger batches and try different roast profiles. The Whirly Bird still came out for the occasional small batch.",
+      "I went through what I’d guess were several hundred batches on it. The department’s record-keeping at the time makes a more precise figure difficult to establish.",
+      "I experimented with preheating and profile settings, writing down weights and watching the clock for first crack. Some pages make it hard to tell whether a time is a timer setting or an elapsed reading. Those figures have been left out of the calculations."
+    ],
+    "references":[["Behmor · equipment manuals","https://behmor.com/article-categories/manuals/"]]
+  },
+  {
+    "id":"RS-01", "path":"equipment/roest", "name":"ROEST",
+    "aliases":["ROEST sample roaster"],
+    "class":"Instrumented sample roaster", "status":"Shared access",
+    "label":"ROEST sample roaster",
+    "specs":[["Manufacturer","ROEST"],["Exact model","Unconfirmed"],["Use","Professional sample roasting"],["Instrumentation","Temperature channels and machine settings"],["Data acquisition","ROEST imports via roest-rs"]],
+    "history":[
+      "The ROEST belongs to my partner’s coffee roasting company. I’m lucky enough to get to use it. Having access to a professional sample roaster is a fairly extraordinary perk for someone whose first roaster was a $20 popcorn popper.",
+      "What I like most is being able to take one lot of green coffee, split it into 50 g batches and change one thing at a time. Then I can put two cups side by side and see if I can taste the difference.",
+      "Hot Brown imports selected roasts through roest-rs. Each log pairs time-stamped temperature readings with the available heater, fan and drum settings. The journal plots those channels together and calculates rate of rise from consecutive bean readings."
+    ],
+    "references":[["ROEST · reading a roasting graph","https://www.roestcoffee.com/support/getting-started/roasting-graph-explained-v2"],["roest-rs · import client","https://github.com/ducks/roest-rs"]]
+  }
+]

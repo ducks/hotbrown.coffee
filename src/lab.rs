@@ -134,7 +134,7 @@ fn roast_number(k: &str) -> String {
         k.trim_start_matches('r').to_string()
     }
 }
-fn coffee_title(r: &Record) -> String {
+pub(crate) fn coffee_title(r: &Record) -> String {
     let coffee = ["origin", "name", "variety", "process"]
         .iter()
         .map(|x| val(&r.coffee, x))

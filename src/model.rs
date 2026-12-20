@@ -157,7 +157,13 @@ impl Entry {
                 need("name")?;
             }
             "publish" | "withdraw" => {
-                parent("roast")?;
+                let roast = parent("roast")?;
+                if self.kind == "publish" && self.get("measured") == "yes" {
+                    check(
+                        !failed(b, roast),
+                        "Exclude anomalous entries from apparatus calculations.",
+                    )?;
+                }
             }
             _ => return Err("Unknown record type.".into()),
         }
@@ -175,6 +181,10 @@ pub fn children<'a>(
     kind: &'a str,
 ) -> impl DoubleEndedIterator<Item = &'a Entry> {
     b.iter().filter(move |x| x.parent() == id && x.kind == kind)
+}
+pub fn failed(b: &Book, r: &Entry) -> bool {
+    !r.get("failure").is_empty()
+        || children(b, r.id, "review").any(|x| !x.get("failure").is_empty())
 }
 pub fn release(b: &Book, id: usize) -> Option<&Entry> {
     b.iter()
