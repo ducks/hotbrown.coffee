@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1200 600" width="1200" height="600" role="img">
+<title>Overlapping fields</title>
+<desc>Seven rings of diameter 300, advanced by half a diameter. A 24-unit stroke keeps the intersections open.</desc>
+<rect x="0" y="0" width="1200" height="600" fill="#F4F1E8"/><circle cx="150" cy="300" r="138" stroke="#181817" stroke-width="24" fill="none"/><circle cx="300" cy="300" r="138" stroke="#181817" stroke-width="24" fill="none"/><circle cx="450" cy="300" r="138" stroke="#181817" stroke-width="24" fill="none"/><circle cx="600" cy="300" r="138" stroke="#181817" stroke-width="24" fill="none"/><circle cx="750" cy="300" r="138" stroke="#181817" stroke-width="24" fill="none"/><circle cx="900" cy="300" r="138" stroke="#181817" stroke-width="24" fill="none"/><circle cx="1050" cy="300" r="138" stroke="#58382A" stroke-width="24" fill="none"/>
+</svg>

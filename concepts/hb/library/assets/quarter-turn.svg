@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1200 600" width="1200" height="600" role="img">
+<title>Change of state</title>
+<desc>Four adjacent circular apertures rotate a filled semicircle by 45 degrees per step. Outside diameter 300, wall 30.</desc>
+<rect x="0" y="0" width="1200" height="600" fill="#F4F1E8"/><circle cx="150" cy="300" r="150" fill="#181817"/><circle cx="150" cy="300" r="120" fill="#F4F1E8"/><g transform="rotate(0 150 300)"><path d="M30 300a120 120 0 0 1 240 0Z" fill="#181817"/></g><circle cx="450" cy="300" r="150" fill="#181817"/><circle cx="450" cy="300" r="120" fill="#F4F1E8"/><g transform="rotate(45 450 300)"><path d="M330 300a120 120 0 0 1 240 0Z" fill="#181817"/></g><circle cx="750" cy="300" r="150" fill="#181817"/><circle cx="750" cy="300" r="120" fill="#F4F1E8"/><g transform="rotate(90 750 300)"><path d="M630 300a120 120 0 0 1 240 0Z" fill="#181817"/></g><circle cx="1050" cy="300" r="150" fill="#181817"/><circle cx="1050" cy="300" r="120" fill="#F4F1E8"/><g transform="rotate(135 1050 300)"><path d="M930 300a120 120 0 0 1 240 0Z" fill="#181817"/></g>
+</svg>

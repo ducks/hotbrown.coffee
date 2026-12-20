@@ -1,0 +1,65 @@
+schema_version = 1
+revision = 5
+unresolved = ["Confirm public font embedding terms"]
+[project]
+id = "hot-brown"
+name = "Hot Brown"
+descriptor = "Department of Applied Bean Thermodynamics"
+audience = "Home roasters"
+purpose = "Preserve evidence from roasting experiments"
+brief = "docs/design.md"
+[direction]
+name = "Instrument register"
+idea = "A laboratory notebook beside the roaster"
+philosophy = "Every batch is an experiment"
+emotion = "Dry curiosity"
+graphic = "Ruled tables and rubber stamps"
+illustration = "Rotated circular HB monogram"
+photography = "Not required"
+exclusions = ["Gradients", "Dashboard tiles"]
+[colors]
+surface = "#241711"
+ink = "#FFECCA"
+accent = "#FF662C"
+[[fonts]]
+id = "dialogue"
+role = "display"
+family = "TAN Dialogue Prologue"
+kind = "local"
+path = "fonts/regular.woff2"
+license = "User supplied"
+license_ref = "TAN-DIALOGUE.zip, no terms enclosed"
+web_embedding = "unknown"
+redistribution = "unknown"
+weight = 400
+style = "normal"
+tracking = -0.04
+axes = {}
+features = {}
+[language]
+tagline = "Coffee go brrr."
+samples = ["Further research required."]
+[[assets]]
+id = "monogram"
+path = "static/mark.svg"
+kind = "mark"
+alt = "Rotated circular HB monogram"
+status = "draft"
+provenance = "Approved smooth curve revision of hot-brown-logo-1.svg"
+license = "Project artwork"
+public_use = "permitted"
+inputs = ["colors","direction"]
+[[applications]]
+id = "journal"
+name = "Journal and archive"
+requirements = ["Responsive masthead","Monospaced measurements"]
+assets = ["monogram"]
+[approval]
+status = "draft"
+revision = 5
+by = ""
+note = "Smooth HB monogram in near-black (#181817) and white. Layout direction pending review."
+[naming]
+status = "not-checked"
+note = "Name provided by operator"
+sources = []

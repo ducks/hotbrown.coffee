@@ -1,0 +1,7 @@
+BEGIN IMMEDIATE;
+CREATE TABLE IF NOT EXISTS journal(
+ id INTEGER PRIMARY KEY,
+ record TEXT NOT NULL CHECK(json_valid(record))
+);
+PRAGMA user_version=1;
+COMMIT;

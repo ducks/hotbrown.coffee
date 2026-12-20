@@ -1,0 +1,16 @@
+@font-face{font-family:Dialogue;src:url(fonts/regular.woff2) format('woff2');font-display:swap}
+@font-face{font-family:Dialogue;src:url(fonts/italic.woff2) format('woff2');font-style:italic;font-display:swap}
+*{box-sizing:border-box}
+body{margin:0;color:#222220;background:#f4f1e8;font:1.06rem/1.48 Arial,sans-serif}
+a{color:inherit;text-underline-offset:.28em}
+a:hover{text-decoration:underline;text-decoration-thickness:2px}
+a:focus-visible,button:focus-visible{outline:3px solid #09758d;outline-offset:4px}
+h1,h2,h3,p,figure{margin:0}
+h1,h2,h3,em{font-family:Dialogue,Impact,sans-serif;font-weight:400;line-height:1}
+nav,small,figcaption,button,.mono,footer{font: bold .88rem/1.35 "Liberation Mono",monospace;text-transform:uppercase;letter-spacing:.045em}
+nav,footer{display:flex;gap:1.6rem;align-items:center;flex-wrap:wrap}
+nav a,footer a{text-decoration:none}
+footer{border-top:2px solid;padding:1.5rem 0 2rem;justify-content:space-between;gap:1rem}
+img,svg{display:block;max-width:100%}
+p{max-width:57ch}
+@media(max-width:660px){nav,footer{font-size:.78rem;gap:.9rem}}

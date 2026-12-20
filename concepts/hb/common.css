@@ -1,0 +1,8 @@
+@import url('../fonts.css');
+body{color:#181817}
+.logo{height:auto}
+h1,h2,h3,em{line-height:1.1}
+a:focus-visible,button:focus-visible{outline-offset:3px}
+a:hover{text-decoration-thickness:2px}
+footer{margin-top:3rem}
+@media(max-width:720px){nav{gap:1rem}p{font-size:1rem}}

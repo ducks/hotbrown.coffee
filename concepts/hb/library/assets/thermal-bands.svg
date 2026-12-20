@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1200 600" width="1200" height="600" role="img">
+<title>Thermal bands</title>
+<desc>Ten horizontal intervals start at the squares of 0 through 9 percent of the height. Ink occupies 76% of each interval.</desc>
+<rect x="0" y="0" width="1200" height="600" fill="#F4F1E8"/><rect x="0" y="0.0" width="1200" height="4.5600000000000005" fill="#181817"/><rect x="0" y="6.0" width="1200" height="13.68" fill="#181817"/><rect x="0" y="24.0" width="1200" height="22.8" fill="#181817"/><rect x="0" y="54.0" width="1200" height="31.92" fill="#181817"/><rect x="0" y="96.0" width="1200" height="41.04" fill="#181817"/><rect x="0" y="150.0" width="1200" height="50.160000000000004" fill="#181817"/><rect x="0" y="216.0" width="1200" height="59.28" fill="#181817"/><rect x="0" y="294.0" width="1200" height="68.4" fill="#181817"/><rect x="0" y="384.0" width="1200" height="77.52" fill="#181817"/><rect x="0" y="486.0" width="1200" height="86.64" fill="#181817"/>
+</svg>
