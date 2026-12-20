@@ -332,7 +332,7 @@ fn notebook_detail(k: &str, p: &Report, n: &crate::historical::Summary, public: 
     let r = &p.record;
     let weight = |w: Option<f64>| w.map_or("—".into(), |v| format!("{v} g"));
     let mut s = format!(
-        r#"<div class="chapter"><small><a href="/journal/#historical">Historical Records</a> / Entry {} / {}</small><h1>{}</h1></div>
+        r#"<div class="chapter"><small><a href="/journal/#historical">Historical Records</a> / Entry {} / <time>{}</time></small><h1>{}</h1></div>
     <div class="archive-note"><small>Historical notebook · {}</small><h2>{}</h2><p>{}</p></div>"#,
         roast_number(k),
         esc(r.started.as_deref().unwrap_or("Undated")),
