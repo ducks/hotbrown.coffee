@@ -6,8 +6,12 @@ try {
 
 document.addEventListener('DOMContentLoaded', () => {
   const toggle = document.getElementById('theme');
+  // The media query supplies a fallback until the site theme takes over.
+  const icon = document.querySelector('link[rel="icon"]:not([media])');
+  document.querySelector('link[rel="icon"][media]')?.remove();
   function sync() {
     const dark = root.dataset.theme !== 'light';
+    if (icon) icon.href = dark ? '/mark-white.svg' : '/mark.svg';
     toggle.setAttribute('aria-pressed', String(dark));
     toggle.title = dark ? 'Switch to light mode' : 'Switch to dark mode';
   }
