@@ -372,6 +372,8 @@ mod tests {
                 assert!(std::ptr::eq(identify(label).unwrap(), a));
             }
         }
+        assert_eq!(identify("ROEST L100 Ultra").unwrap().id, "RS-01");
+        assert_eq!(identify("L200 Ultra").unwrap().id, "RS-01");
         assert!(identify("Behmor with private setup text").is_none());
     }
     #[test]

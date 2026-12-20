@@ -29,15 +29,15 @@
   },
   {
     "id":"RS-01", "path":"equipment/roest", "name":"ROEST",
-    "aliases":["ROEST sample roaster"],
+    "aliases":["ROEST sample roaster","ROEST Ultra","ROEST L100 Ultra","ROEST L200 Ultra","L100 Ultra","L200 Ultra","ROEST Ultra sample roaster","ROEST L200 Ultra sample roaster"],
     "class":"Instrumented sample roaster", "status":"Shared access",
-    "label":"ROEST sample roaster",
-    "specs":[["Manufacturer","ROEST"],["Exact model","Unconfirmed"],["Use","Professional sample roasting"],["Instrumentation","Temperature channels and machine settings"],["Data acquisition","ROEST imports via roest-rs"]],
+    "label":"ROEST L200 Ultra",
+    "specs":[["Manufacturer","ROEST"],["Model","L200 Ultra"],["Earlier designation","L100 Ultra"],["Bean temperature","Dual sensors"],["Airflow instrumentation","Pressure sensor"],["Use","Professional sample roasting"],["Instrumentation","Temperature channels and machine settings"],["Data acquisition","ROEST imports via roest-rs"]],
     "history":[
-      "The ROEST belongs to my partner’s coffee roasting company. I’m lucky enough to get to use it. Having access to a professional sample roaster is a fairly extraordinary perk for someone whose first roaster was a $20 popcorn popper.",
+      "The ROEST Ultra belongs to my partner’s coffee roasting company. I’m lucky enough to get to use it. Having access to a professional sample roaster is a fairly extraordinary perk for someone whose first roaster was a $20 popcorn popper.",
       "What I like most is being able to take one lot of green coffee, split it into 50 g batches and change one thing at a time. Then I can put two cups side by side and see if I can taste the difference.",
       "Hot Brown imports selected roasts through roest-rs. Each log pairs time-stamped temperature readings with the available heater, fan and drum settings. The journal plots those channels together and calculates rate of rise from consecutive bean readings."
     ],
-    "references":[["ROEST · reading a roasting graph","https://www.roestcoffee.com/support/getting-started/roasting-graph-explained-v2"],["roest-rs · import client","https://github.com/ducks/roest-rs"]]
+    "references":[["ROEST · L200 Ultra specifications","https://www.roestcoffee.com/products/sample-roasters/l200-ultra"],["ROEST · series and model names","https://www.roestcoffee.com/blog/s200-l200-series-new-generation"],["ROEST · reading a roasting graph","https://www.roestcoffee.com/support/getting-started/roasting-graph-explained-v2"],["roest-rs · import client","https://github.com/ducks/roest-rs"]]
   }
 ]
