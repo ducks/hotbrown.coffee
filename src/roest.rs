@@ -262,6 +262,7 @@ fn convert(c: Capture) -> records::Capture {
         machine: m.machine_id,
         metadata: c.log,
         points: c.points,
+        annotations: Default::default(),
     }
 }
 pub fn scope(f: &crate::Fields) -> Result<Scope> {

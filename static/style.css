@@ -142,3 +142,30 @@ input[type=range]{accent-color:#ff804b;padding:0}
 .instruments{border:1px solid var(--rule)}
 .stock-tabs a{padding:.75rem}
 }
+
+/* Align report headings and data rows with the journal grid. */
+[data-layout=records] main.workspace .chapter h1{
+  font-size:clamp(2.3rem,5vw,5.6rem);line-height:1.22;margin:.38em 0 0;
+  text-wrap:balance;letter-spacing:0
+}
+.workspace .chapter small{display:block;line-height:1.7;text-wrap:balance;overflow-wrap:normal}
+.workspace .chapter small a,.workspace .chapter time{white-space:nowrap}
+.workspace .archive-note{border:0;padding:0;margin:0 0 1.75rem}
+.workspace .archive-note small{display:block;line-height:1.6}
+.workspace .archive-note h2{font-size:clamp(1.8rem,3vw,3rem);margin:.55em 0 .35em;line-height:1.16}
+.workspace:has(.chapter) h2{line-height:1.16}
+.workspace:has(.chapter) dl:not(.summary){grid-template-columns:repeat(3,minmax(0,1fr))}
+.workspace:has(.chapter) dl:not(.summary):has(>div:nth-child(4):last-child){grid-template-columns:repeat(4,minmax(0,1fr))}
+.workspace:has(.chapter) dl:not(.summary):has(>div:nth-child(2):last-child){grid-template-columns:repeat(2,minmax(0,1fr))}
+.workspace:has(.chapter) dl:not(.summary)>div:last-child:nth-child(3n+1){grid-column:1/-1}
+.workspace:has(.chapter) dl:not(.summary)>div:nth-child(4):last-child{grid-column:auto}
+.workspace:has(.chapter) dt{margin-bottom:.3rem;font-size:.8rem}
+.workspace:has(.chapter) dd{font-size:1rem}
+.workspace .inspect-line svg{display:inline-block;vertical-align:middle}
+@media(max-width:720px){
+ .workspace:has(.chapter) dl:not(.summary),.workspace:has(.chapter) dl:not(.summary):has(>div:nth-child(4):last-child){grid-template-columns:repeat(2,minmax(0,1fr))}
+ .workspace:has(.chapter) dl:not(.summary)>div:last-child:nth-child(odd){grid-column:1/-1}
+ .workspace:has(.chapter) dl div{padding:.65rem}
+ .workspace:has(.chapter) dt{font-size:.72rem}
+ .workspace:has(.chapter) dd{font-size:.9rem}
+}

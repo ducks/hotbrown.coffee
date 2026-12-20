@@ -148,7 +148,12 @@ fn coffee_title(r: &Record) -> String {
     }
 }
 fn name(k: &str, r: &Record) -> String {
-    format!("{} · Roast {}", coffee_title(r), roast_number(k))
+    let kind = if r.source == crate::historical::SOURCE {
+        "Entry"
+    } else {
+        "Roast"
+    };
+    format!("{} · {kind} {}", coffee_title(r), roast_number(k))
 }
 pub fn choices(db: &Connection, p: bool) -> Result<Vec<String>> {
     let mut stmt = db
@@ -223,16 +228,36 @@ fn compare(db: &Connection, q: &Fields, p: bool) -> Result<String> {
     for k in keys {
         let report = load(db, &k, p)?;
         let r = report.record;
+        let analyze = report.notebook.as_ref().is_none_or(|n| n.has_stop());
+        let mut heading = name(&k, &r);
+        let mut profile = esc(r.profile.as_deref().unwrap_or("—"));
+        if let Some(info) = report.notebook {
+            write!(
+                heading,
+                "<br>{} · {}",
+                info.status.label(),
+                info.verification()
+            )
+            .unwrap();
+            profile = esc(&info.equipment(&r));
+            if !info.has_stop() {
+                write!(rows,"<tr><td><a href='/roasts/{k}'>{heading}</a></td><td>{profile}</td><td colspan='6'>Archival document · no completed roast established</td></tr>").unwrap();
+            } else {
+                heading += "<br>Provisional calculations";
+            }
+        }
         share &= published(db, &k)?;
         write!(form, "<input type='hidden' name='pick_{k}' value='1'>").unwrap();
         write!(link, "&amp;pick_{k}=1").unwrap();
-        write!(rows,"<tr><td><a href='/roasts/{k}'>{}</a></td><td>{}</td><td>{}</td><td>{}</td><td>{}</td><td>{}</td><td>{}</td><td>{}</td></tr>",name(&k,&r),esc(r.profile.as_deref().unwrap_or("—")),time(r.delta("charge","yellow")),time(r.delta("yellow","first")),time(r.delta("first","drop")),pct(r.ratio()),time(r.delta("charge","drop")),pct(r.loss())).unwrap();
+        if analyze {
+            write!(rows,"<tr><td><a href='/roasts/{k}'>{}</a></td><td>{}</td><td>{}</td><td>{}</td><td>{}</td><td>{}</td><td>{}</td><td>{}</td></tr>",heading,profile,time(r.delta("charge","yellow")),time(r.delta("yellow","first")),time(r.delta("first","drop")),pct(r.ratio()),time(r.delta("charge","drop")),pct(r.loss())).unwrap();
+        }
         sets.push((k, r));
     }
     form += &alignment(a);
     form += "</form>";
     let mut s = format!(
-        "<h1>Roast comparison</h1>{form}<div class='scroll comparisons'><table><tr><th>Roast</th><th>Profile</th><th>Drying</th><th>Yellow to crack</th><th>Development</th><th>Ratio</th><th>Total</th><th>Loss</th></tr>{rows}</table></div>"
+        "<h1>Roast comparison</h1>{form}<div class='scroll comparisons'><table><tr><th>Roast</th><th>Profile / equipment</th><th>Drying</th><th>Yellow to crack</th><th>Development</th><th>Ratio</th><th>Total</th><th>Loss</th></tr>{rows}</table></div>"
     );
     if share {
         let base = if p {
@@ -249,7 +274,16 @@ fn compare(db: &Connection, q: &Fields, p: bool) -> Result<String> {
     } else {
         s += "<p>Private comparison. Publish every record to share.</p>";
     }
-    s += &chart(sets.iter().map(|(k, r)| (k.as_str(), r)).collect(), a)?;
+    if sets
+        .iter()
+        .any(|(_, r)| r.source == crate::historical::SOURCE)
+    {
+        s += "<p>Notebook times are presumed elapsed. No instrument curves survive for those entries.</p>";
+        sets.retain(|(_, r)| r.source != crate::historical::SOURCE);
+    }
+    if !sets.is_empty() {
+        s += &chart(sets.iter().map(|(k, r)| (k.as_str(), r)).collect(), a)?;
+    }
     Ok(s)
 }
 fn chart(sets: Vec<(&str, &Record)>, a: &str) -> Result<String> {
@@ -289,7 +323,75 @@ fn chart(sets: Vec<(&str, &Record)>, a: &str) -> Result<String> {
     s += "</div>";
     Ok(s)
 }
+fn notation(ms: Option<i64>) -> String {
+    ms.map_or("—".into(), |v| {
+        format!("{}:{:02}", v / 60000, v / 1000 % 60)
+    })
+}
+fn notebook_detail(k: &str, p: &Report, n: &crate::historical::Summary, public: bool) -> String {
+    let r = &p.record;
+    let weight = |w: Option<f64>| w.map_or("—".into(), |v| format!("{v} g"));
+    let mut s = format!(
+        r#"<div class="chapter"><small><a href="/journal/#historical">Historical Records</a> / Entry {} / <time>{}</time></small><h1>{}</h1></div>
+    <div class="archive-note"><small>Historical notebook · {}</small><h2>{}</h2><p>{}</p></div>"#,
+        roast_number(k),
+        esc(r.started.as_deref().unwrap_or("Undated")),
+        coffee_title(r),
+        n.verification(),
+        n.status.label(),
+        if n.has_stop() {
+            "A stop or finish was written down. The outcome is unknown."
+        } else {
+            "Archival document. No completed roast is established."
+        }
+    );
+    s += "<dl>";
+    for (key, value) in [
+        ("Equipment", esc(&n.equipment(r))),
+        ("Green", weight(r.green)),
+        ("Roasted", weight(r.roasted)),
+        ("First crack", notation(r.events.get("first").copied())),
+        ("Second crack", notation(r.events.get("second").copied())),
+        ("Stop", notation(r.events.get("drop").copied())),
+    ] {
+        write!(s, "<div><dt>{key}</dt><dd>{value}</dd></div>").unwrap();
+    }
+    s += "</dl><p>Dates and times are unverified transcriptions. Times presume elapsed minutes and seconds. A dash marks missing or unresolved information. No sensor readings survive.</p>";
+    if n.has_stop() {
+        let metrics = [
+            ("Development", notation(r.delta("first", "drop"))),
+            ("Dev. ratio", pct(r.ratio())),
+            ("Weight loss", pct(r.loss())),
+        ];
+        if metrics.iter().any(|(_, v)| v != "—") {
+            s += "<h2>Provisional calculations</h2><dl>";
+            for (key, value) in metrics {
+                if value != "—" {
+                    write!(s, "<div><dt>{key}</dt><dd>{value}</dd></div>").unwrap();
+                }
+            }
+            s += "</dl>";
+        }
+    }
+    for note in [&p.finding, &p.tasting] {
+        if !note.is_empty() {
+            write!(s, "<p class='observation'>{}</p>", esc(note)).unwrap();
+        }
+    }
+    write!(s, "<p><a href='/roasts/{k}/data.json'>Record JSON</a></p>").unwrap();
+    if !public {
+        write!(
+            s,
+            "<p>Private original · <a href='/roasts/{k}/metadata'>Transcription JSON</a></p>"
+        )
+        .unwrap();
+    }
+    s
+}
 pub fn detail(k: &str, p: &Report, public: bool) -> Result<String> {
+    if let Some(n) = &p.notebook {
+        return Ok(notebook_detail(k, p, n, public));
+    }
     let r = &p.record;
     let u = esc(r.weight_unit.as_deref().unwrap_or("source units"));
     let mut s = format!(
@@ -427,6 +529,9 @@ fn weights(db: &Connection) -> Result<String> {
         .rev()
     {
         let r = load(db, &k, false)?.record;
+        if r.source == crate::historical::SOURCE {
+            continue;
+        }
         let f = fields(db, &k)?;
         write!(
             s,
@@ -461,14 +566,21 @@ fn belongs(db: &Connection, id: i64, k: &str) -> Result<bool> {
 }
 fn edit(db: &Connection, k: &str, r: &Record) -> Result<String> {
     let f = fields(db, k)?;
-    let mut s = format!(
-        "<h2>Lab notes</h2><form method='post' action='/lab/annotate'><input type='hidden' name='key' value='{k}'><div class='grid'>{}</div><p>Weight and turning point entries are operator overrides. Clear to revert to the source.</p><div class='actions'>{}</div><button>Save private notes</button></form>",
-        inputs(
-            &f,
-            "name Coffee|origin Origin|supplier Supplier|producer Producer|variety Variety|process Process|farm Farm|turn Observed turning point (elapsed ms)|hypothesis Hypothesis|notes Observations"
-        ),
-        weight_inputs("", &f, r)
-    );
+    let mut s = if r.source == crate::historical::SOURCE {
+        format!(
+            "<h2>Private notebook notes</h2><form method='post' action='/lab/annotate'><input type='hidden' name='key' value='{k}'>{}<button>Save private notes</button></form>",
+            inputs(&f, "hypothesis Hypothesis|notes Observations")
+        )
+    } else {
+        format!(
+            "<h2>Lab notes</h2><form method='post' action='/lab/annotate'><input type='hidden' name='key' value='{k}'><div class='grid'>{}</div><p>Weight and turning point entries are operator overrides. Clear to revert to the source.</p><div class='actions'>{}</div><button>Save private notes</button></form>",
+            inputs(
+                &f,
+                "name Coffee|origin Origin|supplier Supplier|producer Producer|variety Variety|process Process|farm Farm|turn Observed turning point (elapsed ms)|hypothesis Hypothesis|notes Observations"
+            ),
+            weight_inputs("", &f, r)
+        )
+    };
     s += "<h2>Ground Truth</h2>";
     let mut stmt = db
         .prepare("SELECT fields FROM tastings WHERE roast=? ORDER BY id DESC")
@@ -506,6 +618,10 @@ fn edit(db: &Connection, k: &str, r: &Record) -> Result<String> {
         write!(s,"<form method='post' action='/lab/withdraw'><input type='hidden' name='key' value='{k}'><button>Withdraw snapshot</button></form>").unwrap();
     } else {
         s += "<p>Private. No version has been released.</p>";
+    }
+    if r.source == crate::historical::SOURCE {
+        write!(s,"<details><summary>Release a notebook entry</summary><p>Publishes the normalized transcription, equipment and review status. Settings, original documents and private notes stay private.</p><form method='post' action='/lab/publish'><input type='hidden' name='key' value='{k}'>{}<button>Publish entry</button></form></details>",inputs(&public,"finding Public finding (optional)|excerpt Public tasting excerpt")).unwrap();
+        return Ok(s);
     }
     write!(s,"<details><summary>Release a public snapshot</summary><p>Publishes the date, source, coffee name, origin, supplier, variety, process, producer, weights, event times and raw measurement values with JSON and CSV downloads. Private notes, vendor files, machine and batch numbers stay private. Later edits require a new release.</p><form method='post' action='/lab/publish'><input type='hidden' name='key' value='{k}'><div class='grid'>{}</div><button>Publish this roast</button></form></details>",inputs(&public,"public_profile Public profile label|finding Public finding (optional)|excerpt Public tasting excerpt")).unwrap();
     Ok(s)
@@ -813,17 +929,30 @@ fn journal_card(
     if owner {
         href = format!("/journal/edit{href}");
     }
-    let label = if owner { "Select" } else { "Plot" };
+    let mut kind = "Roast";
+    let mut provenance = esc(&r.source);
+    if let Some(info) = &report.notebook {
+        kind = "Entry";
+        profile = esc(&info.equipment(r));
+        provenance = "Notebook".into();
+    }
+    let label = if owner {
+        "Select"
+    } else if report.notebook.is_some() {
+        "Compare"
+    } else {
+        "Plot"
+    };
     let plot = if offline {
         String::new()
     } else {
         format!(
-            "<label><input type='checkbox' name='pick_{k}' aria-label='{label} roast {number} {title}'>{label}</label>"
+            "<label><input type='checkbox' name='pick_{k}' aria-label='{label} {kind} {number} {title}'>{label}</label>"
         )
     };
     let mut card = format!(
-        "<article class='batch-card'><div><small><span class='roast-number'>Roast no. <span>{number}</span></span> · <span class='record-date'>{}{} · {date}</span></small>{plot}</div><a href='{href}'><h2>{}</h2><strong>{}</strong>",
-        esc(&r.source),
+        "<article class='batch-card'><div><small><span class='roast-number'>{kind} no. <span>{number}</span></span> · <span class='record-date'>{}{} · {date}</span></small>{plot}</div><a href='{href}'><h2>{}</h2><strong>{}</strong>",
+        provenance,
         r.batch.map(|n| format!(" · Batch {n}")).unwrap_or_default(),
         title,
         profile
@@ -836,14 +965,44 @@ fn journal_card(
         )
         .unwrap();
     }
+    let mut analyze = true;
+    if let Some(n) = &report.notebook {
+        analyze = n.has_stop();
+        write!(
+            card,
+            "<span class='archive-status'>{} · {}{}</span>",
+            n.status.label(),
+            n.verification(),
+            if analyze && (r.loss().is_some() || r.ratio().is_some()) {
+                " · Provisional calculations"
+            } else {
+                ""
+            }
+        )
+        .unwrap();
+    }
     card += "<dl>";
+    let elapsed = |event| {
+        if report.notebook.is_some() {
+            notation(r.events.get(event).copied())
+        } else {
+            time(r.delta("charge", event))
+        }
+    };
     for (label, value) in [
-        ("Total", time(r.delta("charge", "drop"))),
-        ("First crack", time(r.delta("charge", "first"))),
-        ("Dev. ratio", pct(r.ratio())),
+        (
+            if report.notebook.is_some() {
+                "Stop"
+            } else {
+                "Total"
+            },
+            elapsed("drop"),
+        ),
+        ("First crack", elapsed("first")),
+        ("Dev. ratio", pct(if analyze { r.ratio() } else { None })),
         ("Green", show(r.green)),
         ("Roasted", show(r.roasted)),
-        ("Loss", pct(r.loss())),
+        ("Loss", pct(if analyze { r.loss() } else { None })),
     ] {
         let suffix = if matches!(label, "Green" | "Roasted") && value != "—" {
             format!(" {unit}")
@@ -867,8 +1026,12 @@ fn journal_card(
 pub fn journal(db: &Connection, owner: bool, offline: bool) -> Result<String> {
     let b = read(db)?;
     let mut records = Vec::new();
+    let mut archived = 0;
     for key in choices(db, !owner)? {
         let report = load(db, &key, !owner)?;
+        if report.notebook.is_some() {
+            archived += 1;
+        }
         let card = journal_card(db, &b, &key, &report, owner, offline)?;
         records.push((report.record.started, card));
     }
@@ -890,6 +1053,14 @@ pub fn journal(db: &Connection, owner: bool, offline: bool) -> Result<String> {
             "<p>No roasts published yet.</p>"
         };
     } else {
+        if archived > 0 {
+            write!(s,r#"<div class="archive-switch" hidden><label for="archive-filter">Collection</label><select id="archive-filter"><option value="all">All records ({})</option><option value="historical">Historical Records ({archived})</option><option value="current">Current journal ({})</option></select></div>
+            <div class="archive-note" id="historical" hidden><h2>Historical Records</h2>
+            <em>Operations documented since 2016. Records declassified in 2026.</em>
+            <p>Recently recovered documents establish that thermal processing experiments were conducted as early as April 2016.</p>
+            <p>Early operations involved apparatus designated WHIRLY BIRD and BEHMOR.</p>
+            <p>Documentation is incomplete. Digitization is ongoing.</p><p>Additional records may exist.</p></div>"#,records.len(),records.len()-archived).unwrap();
+        }
         write!(s,"<div class='journal-tools' hidden><input type='search' aria-label='Filter journal' placeholder='Filter by batch, profile, coffee…'><select aria-label='Sort journal'><option>Newest first</option><option>Oldest first</option><option>Profile</option></select><div><button aria-pressed='true'>Cards</button><button aria-pressed='false'>Table</button></div></div><form class='journal' action='{base}/overlay'>").unwrap();
         if owner {
             s += r#"<div class="bulk" hidden>

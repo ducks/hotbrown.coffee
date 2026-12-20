@@ -14,6 +14,8 @@ https://hotbrown.coffee/
 
 Open /journal/ to compare records and /journal/edit/imports to preview ROEST batches. See docs/roasts.md.
 
+Use /journal/#historical for the recovered notebook. See docs/roasts.md for the historical transport, preview, import and publication steps.
+
 ## Start
 
 Use Rust 1.94, a C toolchain for bundled SQLite, Make and Python 3. The optional Linux shell is available through `nix develop`. Run from this directory.

@@ -1,4 +1,5 @@
 mod auth;
+mod historical;
 #[cfg(feature = "roest")]
 mod import;
 mod lab;
@@ -235,18 +236,42 @@ fn secured(r: Router) -> Router {
         res
     }))
 }
+#[derive(clap::Parser)]
+#[command(version)]
+struct Cli {
+    #[command(subcommand)]
+    command: Option<Action>,
+}
+#[derive(clap::Subcommand)]
+enum Action {
+    Static,
+    Historical(historical::Args),
+    #[cfg(feature = "roest")]
+    Preview(roest::Scope),
+    #[cfg(feature = "roest")]
+    Import {
+        #[command(flatten)]
+        scope: roest::Scope,
+        #[arg(long)]
+        confirm_unit_g: bool,
+    },
+}
 #[tokio::main]
 async fn main() -> std::io::Result<()> {
-    if std::env::args().nth(1).as_deref() == Some("--version") {
-        println!("hotbrown {}", env!("CARGO_PKG_VERSION"));
-        return Ok(());
-    }
-    if std::env::args().nth(1).as_deref() == Some("static") {
-        return site::export().map_err(std::io::Error::other);
-    }
-    #[cfg(feature = "roest")]
-    if import::cli().await.map_err(std::io::Error::other)? {
-        return Ok(());
+    use clap::Parser;
+    if let Some(command) = Cli::parse().command {
+        return match command {
+            Action::Static => site::export(),
+            Action::Historical(args) => historical::run(args),
+            #[cfg(feature = "roest")]
+            Action::Preview(scope) => import::run_cli(scope, false, false).await,
+            #[cfg(feature = "roest")]
+            Action::Import {
+                scope,
+                confirm_unit_g,
+            } => import::run_cli(scope, true, confirm_unit_g).await,
+        }
+        .map_err(std::io::Error::other);
     }
     let db = Arc::new(Mutex::new(
         store::open(&env("DB_PATH", "hotbrown.sqlite")).expect("open journal"),

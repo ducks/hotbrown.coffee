@@ -301,3 +301,15 @@ header nav a[aria-current],.lab-tabs a:not(.edit)[aria-current]{background:var(-
 .workspace .chapter h1{font-size:clamp(2.5rem,5vw,5.8rem)}
 .workspace .chapter{padding-bottom:1.6rem}
 .workspace .instruments{color-scheme:dark}
+
+/* Notebook register */
+.archive-switch:not([hidden]){display:flex;align-items:center;gap:1rem;flex-wrap:wrap;margin-bottom:1.3rem}
+.archive-switch label,.archive-status{font:bold .82rem/1.5 var(--mono);letter-spacing:.025em;text-transform:uppercase;color:var(--accent)}
+.archive-switch select{border:1px solid var(--rule);border-radius:0;background:var(--surface);color:inherit;font:inherit;padding:.65rem;max-width:100%}
+.archive-note{border-left:.42rem solid var(--accent);padding-left:clamp(1rem,3vw,3rem);margin:0 0 2rem;max-width:70ch}
+.archive-note h2,.workspace .archive-note h2{margin:0 0 .7rem;font-size:clamp(2rem,4vw,4rem)}
+.archive-note em{font-size:clamp(1.45rem,2.4vw,2.2rem);line-height:1.15}
+.archive-note p{margin:.6rem 0}
+.archive-status{display:block;margin-top:.75rem}
+.journal td .archive-status{white-space:normal;max-width:36ch}
+#historical{scroll-margin-top:6rem}

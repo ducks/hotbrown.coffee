@@ -1,7 +1,7 @@
 .DEFAULT_GOAL := help
-.PHONY: help setup dev preview import fmt lint test check build clean release-check release static screenshots snapshot deploy
+.PHONY: help setup dev preview import historical fmt lint test check build clean release-check release static screenshots snapshot deploy
 help:
-	@echo 'setup dev preview import fmt lint test check build clean release-check release static screenshots snapshot deploy'
+	@echo 'setup dev preview import historical fmt lint test check build clean release-check release static screenshots snapshot deploy'
 setup: client
 	cargo fetch --locked
 dev: client
@@ -17,6 +17,7 @@ test: build
 	cargo test --locked
 	python3 tests/workflow.py
 	python3 -B tests/imports.py
+	python3 -B tests/historical.py
 check: lint test
 clean:
 	cargo clean
@@ -25,6 +26,7 @@ release-check: check
 	target/release/hotbrown --version
 	BIN=target/release/hotbrown python3 tests/workflow.py
 	BIN=target/release/hotbrown python3 -B tests/imports.py
+	BIN=target/release/hotbrown python3 -B tests/historical.py
 release: release-check
 	mkdir -p target/package
 	tar -czf target/package/hotbrown.tar.gz README.md CHANGELOG.md docs -C target/release hotbrown
@@ -41,6 +43,9 @@ preview: build
 	target/debug/hotbrown preview $(ARGS)
 import: build
 	target/debug/hotbrown import $(ARGS)
+
+historical: build
+	target/debug/hotbrown historical $(ARGS)
 
 static: build
 	target/debug/hotbrown static
