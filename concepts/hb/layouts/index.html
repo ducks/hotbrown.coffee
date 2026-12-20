@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Hot Brown / Section studies</title>
+<link rel="icon" href="../../mark.svg">
+<style>
+*{box-sizing:border-box}
+body{margin:0;display:flex;flex-direction:column;height:100vh;height:100dvh;font:600 14px/1.25 monospace;background:#181817}
+aside{background:#292928;color:#fff;display:flex;align-items:center;justify-content:center;gap:1.6rem;padding:.6rem;border-bottom:1px solid #777}
+nav{display:flex;gap:3px}
+button,a{color:inherit;font:inherit}
+button{border:0;background:none;padding:.7rem 1.05rem;cursor:pointer}
+button:hover{background:#444}
+button[aria-pressed=true]{background:#f4f1e8;color:#181817}
+button:focus-visible,a:focus-visible{outline:2px solid #ff804b}
+a{display:flex;align-items:center;gap:.45rem;text-underline-offset:4px}
+iframe{display:block;width:100%;flex:1;min-height:0;border:0}
+@media(max-width:800px){aside{gap:.3rem;flex-wrap:wrap;padding:.35rem}span{display:none}nav{width:100%;justify-content:space-between}button{font-size:.8rem;padding:.7rem .2rem;flex:auto}a{font-size:.78rem;margin:.3rem}}
+</style>
+</head>
+<body>
+<aside><span>SECTION STUDIES</span>
+<nav aria-label="Compare section layouts">
+<button data-mode="original">Original</button>
+<button data-mode="journal">Journal</button>
+<button data-mode="catalog">Catalog</button>
+<button data-mode="plates">Illustrated</button>
+</nav>
+<a href="../corporate/" id="home">Home</a>
+</aside>
+<iframe title="Corporate page preview"></iframe>
+<script src="compare.js"></script>
+</body></html>

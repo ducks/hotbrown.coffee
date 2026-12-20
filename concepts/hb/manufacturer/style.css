@@ -1,0 +1,28 @@
+body{width:min(94%,1770px);margin:auto}
+.strip,.label,figcaption,header{display:flex;align-items:center;justify-content:space-between}
+.strip{border-bottom:2px solid;padding:1.1rem 0}
+header{padding:2vw 0;gap:2vw}
+.logo{width:10.5%}
+h1{font-size:min(9.7vw,180px);line-height:1;padding-top:.2em;margin-right:auto}
+header h2{font-size:min(2.6vw,49px);padding:.23em 0 0 2vw;border-left:2px solid}
+#method{display:grid;grid-template-columns:37% 63%;border-block:5px solid}
+.panel{padding:2vw 2.5vw 2vw 0;display:flex;flex-direction:column}
+.label,figcaption{border-bottom:1px solid;padding-bottom:1rem}
+.buttons{display:flex;gap:5px;margin:1.6rem 0}
+button{cursor:pointer;color:inherit;font-size:1rem;background:none;border:2px solid;flex:1;padding:1.2rem .4rem .8rem;text-align:left}
+button:before{content:"";display:block;width:1.3rem;height:.65rem;border-radius:1rem 1rem 0 0;background:#222220;margin:0 0 1.6rem .15rem}
+button[aria-pressed=true]{background:#e85a24}
+button:hover{text-decoration:underline}
+.text{margin-top:auto}
+.text h2{font-size:min(5.1vw,92px)}
+.text p{max-width:40ch}
+figure{background:#222220;color:#f4f1e8;padding:2vw;display:flex;flex-direction:column;justify-content:space-between}
+figcaption{border-color:#777}
+svg{width:100%;margin:.6rem auto}
+#caption{color:#ff8858;border-top:1px solid #777;padding-top:1rem}
+.info,#archive{display:grid;grid-template-columns:37fr 38fr 25fr;align-items:start;gap:1.5rem;padding:2.7rem 0}
+.info{grid-template-columns:37fr 63fr}.info h2,#archive h2{font-size:min(3.4vw,63px)}
+header em{display:block;margin-top:.36em;font-size:.86em;color:#58382a}
+#archive{border-top:2px solid}
+@media(max-width:920px){.strip small{display:none}#method{display:flex;flex-direction:column}.panel{padding:1.4rem 0}button{padding:1rem}button:before{margin-bottom:.7rem}.text h2,.info h2,#archive h2{font-size:2.5rem}.text{min-height:8.6rem}.text p{max-width:none}figure{padding:1rem}figcaption,.label,#caption{font-size:.8rem}.info,#archive{display:block;padding:2rem 0}.info p{margin:1rem 0}header{flex-wrap:wrap;padding:1.5rem 0}.logo{width:14%}h1{font-size:13.2vw}header h2{font-size:1.5rem;border:0;padding:0;margin-top:.6rem}}
+@media(min-width:921px){h1{white-space:nowrap;font-size:min(9.15vw,170px)}header h2{font-size:min(2.3vw,43px);white-space:nowrap}}

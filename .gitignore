@@ -1,5 +1,31 @@
-public/fonts/
-*.woff2
+/fonts/
+/target/
 *.sqlite*
-*.setup-code
+/data/
+
+/concepts/fonts/
+/concepts/*/preview.png
+
+/concepts/hb/*/preview.png
+
+/vendor/roest-rs-20261217.0.0/
+
+
+# Runtime data and local credentials
+.env
+.env.*
+*.db
+*.db-*
+*.pem
+*.key
+*.token
+*.setup-code*
+__pycache__/
 .hotbrown-export
+
+# Licensed font binaries are added to the Pages artifact at deploy time.
+/public/fonts/
+*.woff
+*.woff2
+*.ttf
+*.otf

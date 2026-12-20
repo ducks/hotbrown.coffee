@@ -1,0 +1,9 @@
+*
+!Cargo.toml
+!Cargo.lock
+!src
+!static
+!migrations
+!vendor
+!vendor/roest-rs-20261217.0.0.crate
+!vendor/SHA256SUMS
