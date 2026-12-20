@@ -1,32 +1,5 @@
 use crate::{model::*, records, roest::*, store};
-use clap::{Parser, Subcommand};
-#[derive(Parser)]
-#[command(version)]
-struct Cli {
-    #[command(subcommand)]
-    command: Option<Action>,
-}
-#[derive(Subcommand)]
-enum Action {
-    Preview(Scope),
-    Import {
-        #[command(flatten)]
-        scope: Scope,
-        #[arg(long)]
-        confirm_unit_g: bool,
-    },
-}
-pub async fn cli() -> Result<bool> {
-    let Some(action) = Cli::parse().command else {
-        return Ok(false);
-    };
-    let (scope, write, grams) = match action {
-        Action::Preview(s) => (s, false, false),
-        Action::Import {
-            scope,
-            confirm_unit_g,
-        } => (scope, true, confirm_unit_g),
-    };
+pub async fn run_cli(scope: Scope, write: bool, grams: bool) -> Result<()> {
     if write {
         check(
             scope.id.is_some() || scope.batches.is_some(),
@@ -82,7 +55,7 @@ pub async fn cli() -> Result<bool> {
             );
         }
     }
-    Ok(true)
+    Ok(())
 }
 pub fn exists(db: &rusqlite::Connection, id: &str) -> Result<bool> {
     db.query_row(

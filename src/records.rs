@@ -27,15 +27,14 @@ pub struct Record {
     pub samples: Vec<Point>,
     pub coffee: Fields,
 }
-#[cfg(feature = "roest")]
 pub struct Capture {
     pub external: String,
     pub machine: String,
     pub record: Record,
     pub metadata: Vec<u8>,
     pub points: Vec<u8>,
+    pub annotations: Fields,
 }
-#[cfg(feature = "roest")]
 pub fn insert(db: &mut Connection, items: Vec<Capture>) -> Result<Vec<(i64, bool)>> {
     let tx = db
         .transaction_with_behavior(rusqlite::TransactionBehavior::Immediate)
@@ -46,6 +45,11 @@ pub fn insert(db: &mut Connection, items: Vec<Capture>) -> Result<Vec<(i64, bool
         let changed=tx.execute("INSERT INTO captures(source,external_id,machine,batch,started,profile,record,raw_metadata,raw_samples) VALUES(?,?,?,?,?,?,?,?,?) ON CONFLICT(source,external_id) DO NOTHING",
  params![r.source,c.external,c.machine,r.batch,r.started,r.profile,serde_json::to_string(r).map_err(err)?,c.metadata,c.points]).map_err(err)?;
         let id=tx.query_row("SELECT id FROM captures WHERE source=? AND external_id=? AND machine=? AND batch IS ?",params![r.source,c.external,c.machine,r.batch],|row|row.get(0)).map_err(|_|"Source identity conflict.")?;
+        if changed == 1 && !c.annotations.is_empty() {
+            annotate(&tx, &format!("r{id}"), c.annotations)?;
+        } else if changed == 0 && r.source == crate::historical::SOURCE {
+            crate::historical::check_existing(&tx, &c)?;
+        }
         result.push((id, changed == 1));
     }
     tx.commit().map_err(err)?;
@@ -118,6 +122,8 @@ pub struct Report {
     pub record: Record,
     pub finding: String,
     pub tasting: String,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub notebook: Option<crate::historical::Summary>,
 }
 pub fn load(db: &Connection, key: &str, public: bool) -> Result<Report> {
     if key.starts_with('m') {
@@ -127,6 +133,7 @@ pub fn load(db: &Connection, key: &str, public: bool) -> Result<Report> {
         check(!public || p.is_some(), "Unavailable")?;
         return Ok(Report {
             record: manual(&b, id, public)?,
+            notebook: None,
             finding: p.map_or("", |e| e.get("finding")).into(),
             tasting: p.map_or("", |e| e.get("excerpt")).into(),
         });
@@ -144,6 +151,22 @@ pub fn load(db: &Connection, key: &str, public: bool) -> Result<Report> {
         .query_row("SELECT record FROM captures WHERE id=?", [id], |r| r.get(0))
         .map_err(err)?;
     let mut r: Record = serde_json::from_str(&s).map_err(err)?;
+    if r.source == crate::historical::SOURCE {
+        // The archival projection always comes from the capture, never an operator override.
+        let raw: Vec<u8> = db
+            .query_row(
+                "SELECT raw_metadata FROM captures WHERE id=?",
+                [id],
+                |row| row.get(0),
+            )
+            .map_err(err)?;
+        let notebook = serde_json::from_slice(&raw).map_err(err)?;
+        return Ok(Report {
+            record: r,
+            notebook: Some(notebook),
+            ..Report::default()
+        });
+    }
     let f = fields(db, key)?;
     for k in [
         "name", "origin", "variety", "process", "producer", "farm", "supplier",
@@ -258,7 +281,12 @@ pub fn publish(db: &Connection, key: &str, f: &Fields) -> Result<()> {
         )
     });
     p.record.profile = f.get("public_profile").filter(|s| !s.is_empty()).cloned();
-    p.record.equipment = p.record.source.clone();
+    if p.notebook.is_some() {
+        crate::historical::check_equipment(&p.record.equipment)?;
+        p.record.profile = None;
+    } else {
+        p.record.equipment = p.record.source.clone();
+    }
     p.record.batch = None;
     p.record.started = p.record.started.map(|s| s.chars().take(10).collect());
     p.record.units.retain(|name, _| public_channel(name));

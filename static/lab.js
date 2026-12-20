@@ -49,6 +49,8 @@ function setupJournal() {
   if (!tools) return;
   tools.hidden=false;
   const list=document.querySelector('.batch-list');
+  const collection=document.getElementById('archive-filter');
+  const intro=document.getElementById('historical');
   const filter=tools.querySelector('input'), sort=tools.querySelector('select');
   const buttons=tools.querySelectorAll('button');
   const empty=list.nextElementSibling;
@@ -60,7 +62,7 @@ function setupJournal() {
   wrapper.append(table);
   const head=table.createTHead().insertRow();
   const bulk=document.querySelector('.journal .bulk');
-  for(const title of [bulk?'Select':'Plot','Roast no.','Record / date','Profile or equipment','Total','First crack','Dev. ratio','Green','Roasted','Loss','Access']){
+  for(const title of [bulk?'Select':'Plot','Record no.','Record / date','Profile or equipment','Total / stop','First crack','Dev. ratio','Green','Roasted','Loss','Access']){
     const th=document.createElement('th');
     th.textContent=title;
     head.append(th);
@@ -75,10 +77,12 @@ function setupJournal() {
     link.href=card.querySelector('a').href;
     link.textContent=card.querySelector('h2').textContent;
     record.append(link,document.createElement('br'),card.querySelector('.record-date').cloneNode(true));
+    const status=card.querySelector('.archive-status');
+    if(status)record.append(status.cloneNode(true));
     const profile=card.querySelector('strong').textContent;
     row.insertCell().textContent=profile;
     for(const value of card.querySelectorAll('dd,a small')) row.insertCell().textContent=value.textContent;
-    return {card,row,slot,profile,index,label:card.querySelector('label'),box:card.querySelector('input'),text:card.innerText.toLowerCase()};
+    return {card,row,slot,profile,index,collection:status?'historical':'current',label:card.querySelector('label'),box:card.querySelector('input'),text:card.innerText.toLowerCase()};
   });
   buttons.forEach((button,i)=>button.onclick=()=>{
     buttons.forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
@@ -112,13 +116,28 @@ function setupJournal() {
   }
   filter.oninput=()=>{
     const term=filter.value.trim().toLowerCase();
+    const source=collection?.value || 'all';
+    if(intro)intro.hidden=source!=='historical';
     for(const item of items){
-      item.card.hidden=item.row.hidden=!item.text.includes(term);
+      item.card.hidden=item.row.hidden=!item.text.includes(term) || (source!=='all' && source!==item.collection);
       if(item.card.hidden && item.box)item.box.checked=false;
     }
     empty.hidden=items.some(item=>!item.card.hidden);
     refresh();
   };
+  if(collection){
+    collection.parentElement.hidden=false;
+    const applyHash=()=>{
+      collection.value=['#historical','#current'].includes(location.hash)?location.hash.slice(1):'all';
+      filter.oninput();
+    };
+    collection.onchange=()=>{
+      history.replaceState(null,'',location.pathname+location.search+(collection.value==='all'?'':'#'+collection.value));
+      filter.oninput();
+    };
+    window.addEventListener('hashchange',applyHash);
+    applyHash();
+  }
   if(bulk){
     bulk.hidden=false;
     const dialog=form.querySelector('dialog');

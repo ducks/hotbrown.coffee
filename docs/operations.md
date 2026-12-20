@@ -76,3 +76,7 @@ The application and its public snapshot share https://github.com/ducks/hotbrown.
 The Pages workflow runs on changes to public/ or the workflow on main and can be dispatched manually. It adds fonts/regular.woff2 and fonts/italic.woff2 to the deployment artifact from the base64-encoded DIALOGUE_REGULAR and DIALOGUE_ITALIC Actions secrets. No database, application server or ROEST credentials are needed on GitHub.
 
 Withdrawals remove files from the next hosted version. Previously published content remains in Git history. Review new releases before pushing.
+
+## Recovered notebook pages
+
+Follow docs/roasts.md for the v1 transport. Before importing, back up the database as above. Rehearse with DB_PATH pointing to a second copy of the backup. Check status counts, repeat the import and confirm zero new entries. Compare the pre-existing captures, releases and journal rows against the backup. Keep raw files, database copies and preview logs outside public/. Run make check, then make snapshot against the intended journal. Inspect new reports and downloads for source references, notes and unresolved measurements. Publish the reviewed files through the main branch workflow.
