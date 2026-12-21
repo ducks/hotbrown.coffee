@@ -24,3 +24,13 @@ document.addEventListener('DOMContentLoaded', () => {
   sync();
   toggle.hidden = false;
 });
+
+// Count full public page loads only. Local journals and previews stay offline.
+if (location.origin === 'https://hotbrown.coffee') {
+  window.goatcounter = { path: location.pathname };
+  const counter = document.createElement('script');
+  counter.async = true;
+  counter.dataset.goatcounter = 'https://stats.hotbrown.coffee/count';
+  counter.src = 'https://stats.hotbrown.coffee/count.js';
+  document.head.append(counter);
+}
