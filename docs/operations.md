@@ -80,3 +80,11 @@ Withdrawals remove files from the next hosted version. Previously published cont
 ## Recovered notebook pages
 
 Follow docs/roasts.md for the v1 transport. Before importing, back up the database as above. Rehearse with DB_PATH pointing to a second copy of the backup. Check status counts, repeat the import and confirm zero new entries. Compare the pre-existing captures, releases and journal rows against the backup. Keep raw files, database copies and preview logs outside public/. Run make check, then make snapshot against the intended journal. Inspect new reports and downloads for source references, notes and unresolved measurements. Publish the reviewed files through the main branch workflow.
+
+## Public analytics
+
+The shared theme script loads GoatCounter only on https://hotbrown.coffee.
+Page views use the pathname without query strings or fragments. HTMX swaps
+and theme changes do not trigger new views. Local previews require no analytics
+service. The dashboard at https://stats.hotbrown.coffee runs separately on
+Pond. See pond-nix for provisioning and recovery.
